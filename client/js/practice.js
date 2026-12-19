@@ -22,7 +22,9 @@ const resultSummary = document.getElementById('result-summary');
 
 async function init() {
     try {
-        const res = await api.getQuestions();
+        const params = new URLSearchParams(window.location.search);
+        const topic = params.get('topic');
+        const res = await api.getQuestions(topic);
         questions = res.data;
 
         if (questions.length === 0) {
@@ -125,17 +127,25 @@ nextBtn.addEventListener('click', () => {
 });
 
 
-function showResults() {
+async function showResults() {
     quizContainer.style.display = 'none';
     resultContainer.style.display = 'block';
-
     const correctCount = answers.filter(a => a.is_correct).length;
     const total = answers.length;
     const percentage = Math.round((correctCount / total) * 100);
-
     resultSummary.textContent = `You scored ${correctCount} out of ${total} (${percentage}%).`;
 
-    console.log('Answers to submit:', answers);
+    const user = await api.getCurrentUser();
+    if (!user) {
+        window.location.replace('index.html');
+        return;
+    }
+    try {
+        await api.submitAttempt(user.uid, answers);
+        console.log('Attempt submitted successfully');
+    } catch (error) {
+        console.error('Failed to submit attempt:', error);
+    }
 }
 
 init();

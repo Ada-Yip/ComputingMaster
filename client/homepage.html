@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComputingMaster - Home</title>
+    <link rel="icon" type="image/png" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ComputingMaster</h1>
+        <p id="welcome">Welcome Back!</p>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Ready to Practice?</h2>
+            <p>Test your knowledge with interactive multiple-choice questions.</p>
+            <a href="select.html" class="btn">Start Practice</a>
+            <a href="dashboard.html" class="btn">View Dashboard</a>
+        </section>
+            <div style="margin-top: 3rem; border-top: 1px dashed #a89f91; padding-top: 1.5rem;">
+                <button onclick="logout()" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Logout</button>
+            </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/authCheck.js"></script>
+    <script>
+        const user = getCurrentUser();
+        document.getElementById('welcome').textContent = `Welcome, ${user.username}`;
+    </script>
+</body>
+</html>

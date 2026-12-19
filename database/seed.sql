@@ -1,9 +1,9 @@
 TRUNCATE attempt_details, attempts, questions, users RESTART IDENTITY CASCADE;
 
 INSERT INTO users (username, userpw, userType) VALUES
-('student1', '$2b$10$abcdefghijklmnopqrstuv', 'student'),
-('student2', '$2b$10$abcdefghijklmnopqrstuv', 'student'),
-('teacher1', '$2b$10$abcdefghijklmnopqrstuv', 'teacher');
+('student1', '$2b$10$GaHrslzAWJzt1GF9P20N0.5sbfrQYB7JTyBpM11e6GIrULSFYbDV.', 'student'),
+('student2', '$2b$10$GaHrslzAWJzt1GF9P20N0.5sbfrQYB7JTyBpM11e6GIrULSFYbDV.', 'student'),
+('teacher1', '$2b$10$GaHrslzAWJzt1GF9P20N0.5sbfrQYB7JTyBpM11e6GIrULSFYbDV.', 'teacher');
 -- userpw = password123 (hashed)
 
 

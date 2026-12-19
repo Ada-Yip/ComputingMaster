@@ -5,7 +5,12 @@
 const loadingEl = document.getElementById('loading');
 const dashboardContent = document.getElementById('dashboard-content');
 const overviewStats = document.getElementById('overview-stats');
-const CURRENT_USER_ID = 1;
+
+const user = JSON.parse(localStorage.getItem('user') || 'null');
+if (!user) {
+    window.location.replace('index.html');
+}
+const CURRENT_USER_ID = user.uid;
 
 async function init() {
     try {

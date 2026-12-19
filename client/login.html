@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComputingMaster - Login</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ComputingMaster</h1>
+        <p>Welcome Back</p>
+    </header>
+
+    <main>
+        <div class="card auth-card">
+            <div class="auth-tabs">
+                <button id="tab-login" class="tab-btn active">Login</button>
+                <button id="tab-register" class="tab-btn">Register</button>
+            </div>
+
+            <div id="auth-error" class="feedback feedback-wrong" style="display: none;"></div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Type</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="usertype" value="student" checked>
+                            <span>Student</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="usertype" value="teacher">
+                            <span>Teacher</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+            </form>            
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="index.html" style="color: #8b7355; font-size: 0.9rem;">&larr; Back</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>COMP3421 Final Project</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

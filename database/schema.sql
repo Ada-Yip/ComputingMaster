@@ -38,7 +38,19 @@ CREATE TABLE attempt_details (
     CONSTRAINT fk_question FOREIGN KEY (qid) REFERENCES questions(qid) ON DELETE CASCADE
 );
 
+-- 5. Notebooks: Records stored questions of each student
+CREATE TABLE notebooks (
+    nbid SERIAL PRIMARY KEY,
+    uid INT NOT NULL,
+    qid INT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_nb_user FOREIGN KEY (uid) REFERENCES users(uid) ON DELETE CASCADE,
+    CONSTRAINT fk_nb_question FOREIGN KEY (qid) REFERENCES questions(qid) ON DELETE CASCADE,
+    CONSTRAINT uq_nb_user_question UNIQUE (uid, qid)
+);
+
 
 CREATE INDEX idx_attempts_uid ON attempts(uid);
 CREATE INDEX idx_questions_topic ON questions(topic);
 CREATE INDEX idx_attempt_details_aid ON attempt_details(aid);
+CREATE INDEX idx_notebooks_uid ON notebooks(uid);

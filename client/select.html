@@ -19,12 +19,16 @@
             <div id="loading" style="margin-top: 2rem;">Loading topics...</div>
             <div id="topics-container" class="topics-grid" style="display: none;"></div>
             <div style="margin-top: 2rem;">
-                <a href="index.html" class="btn">&larr; Back</a>
+                <a href="homepage.html" class="btn">&larr; Back</a>
             </div>
         </div>
     </main>
 
     <script src="js/api.js"></script>
+    <script src="js/authCheck.js"></script>
+    <script>
+        checkUser(['student']);
+    </script>
     <script src="js/select.js"></script>
 </body>
 </html>

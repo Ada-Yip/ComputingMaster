@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComputingMaster - Edit Practice</title>
+    <link rel="icon" type="image/png" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ComputingMaster</h1>
+        <p>Edit Practice</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <div class="form-group">
+                <label for="topic-input">Topic</label>
+                <input type="text" id="topic-input" required>
+            </div>
+        </div>
+
+        <div id="question-cards"></div>
+
+        <div class="card" style="text-align: center;">
+            <button id="add-card-btn" class="btn btn-secondary" type="button">+ Add Another Question</button>
+        </div>
+
+        <div id="form-error" class="feedback feedback-wrong" style="display: none;"></div>
+
+        <div class="card" style="text-align: center;">
+            <button id="confirm-btn" class="btn" type="button">Confirm &amp; Save</button>
+            <a href="teacherSelect.html" class="btn btn-secondary">Cancel</a>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/authCheck.js"></script>
+    <script src="js/teacherEdit.js"></script>
+</body>
+</html>

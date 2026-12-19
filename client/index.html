@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ComputingMaster - Home</title>
-    <link rel="icon" type="image/png" href="icon.svg">
+    <title>ComputingMaster - Welcome</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,11 +15,31 @@
 
     <main>
         <section class="hero">
-            <h2>Practice Computing Concepts</h2>
-            <p>Test your knowledge with interactive multiple-choice questions.</p>
-            <a href="select.html" class="btn">Start Practice</a>
-            <a href="dashboard.html" class="btn">View Dashboard</a>
+            <h2>Your Ultimate Web Dev Practice Platform</h2>
+            
+            <div id="landing-actions" style="margin-top: 2rem;">
+                <a href="login.html" class="btn">Login / Register</a>
+            </div>
+            
+            <!-- Features Overview -->
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Interactive Practice Interface</h3>
+                    <p>Practice HTML, CSS, JavaScript, and Backend concepts with instant feedback.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Notebook</h3>
+                    <p>Mark difficult questions and strengthen your weak points.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Dashboard</h3>
+                    <p>Visualize your accuracy and track your learning journey over time.</p>
+                </div>
+            </div>
         </section>
     </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/authCheck.js"></script>
 </body>
 </html>

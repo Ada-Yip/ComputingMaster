@@ -1,9 +1,10 @@
 // ==========================================
-// Select Topic Page Logic
+// Select Topic Page Logic (Shared)
 // ==========================================
 
 const loadingEl = document.getElementById('loading');
 const topicsContainer = document.getElementById('topics-container');
+const MODE = document.body.dataset.mode || 'student';
 
 async function init() {
     try {
@@ -33,7 +34,8 @@ function renderTopics(topics) {
     topics.forEach(topic => {
         const card = document.createElement('a');
         card.className = 'topic-card';
-        card.href = `practice.html?topic=${encodeURIComponent(topic)}`;
+        const target = MODE === 'teacher' ? 'teacherEdit.html' : 'practice.html';
+        card.href = `${target}?topic=${encodeURIComponent(topic)}`;
         
         card.innerHTML = `
             <h3>${topic}</h3>
