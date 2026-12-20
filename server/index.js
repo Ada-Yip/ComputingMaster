@@ -361,7 +361,4 @@ app.post('/api/login', async (req, res) => {
 
 app.use((req, res) => res.status(404).json({ message: 'Not found' }));
 
-// Start Server
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+module.exports = app;
