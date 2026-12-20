@@ -16,36 +16,41 @@ From the repository root:
 npm install
 
 ## Environment variables
-Copy .env.example to .env and fill in: /n
-DATABASE_URL=your_supabase_project_url /n
-DATABASE_ANON_KEY=your_supabase_anon_key /n
+Copy `.env.example` to `.env` and fill in:
+DATABASE_URL=your_supabase_project_url
+DATABASE_ANON_KEY=your_supabase_anon_key
 
 ## Database Setup
 In the Supabase SQL Editor, run in order:
-    database/schema.sql — creates tables, constraints and indexes
-    database/seed.sql — inserts initial questions and test accounts
-Tables: users, questions, attempts, attempt_details, notebooks.
+1. `database/schema.sql` — creates tables, constraints and indexes
+2. `database/seed.sql` — inserts initial questions and test accounts
+Tables: `users`, `questions`, `attempts`, `attempt_details`, `notebooks`.
 
 ## Run
 npm start
 
 ## Test Accounts
-Role	  Username	Password
-Student	student1	password123
-Student	student2	password123
-Teacher	teacher1	password123
+
+| Role | Username | Password |
+|---|---|---|
+| Student | `student1` | `password123` |
+| Student | `student2` | `password123` |
+| Teacher | `teacher1` | `password123` |
 
 ## Main Flows
-Student:
-    Log in as student1.
-    Start Practice → choose a topic.
-    Answer each question and Submit → instant feedback with explanation.
-    Star a question in practice → added to Notebook.
-    See Results → the attempt is saved.
-    View Dashboard → overall stats, topic radar chart, score history.
-    My Notebook → review question, correct answer text and explanation; click ★ to remove.
 
-Teacher:
-    Log in as teacher1.
-    Add New Practice → enter topic, fill question cards (question text, options A–D, answer, explanation) → Confirm & Save.
-    Edit Existing Practice → choose a topic, prefilled cards; edit, add → Confirm & Save.
+### Student
+
+1. Log in as `student1`.
+2. Start Practice → choose a topic.
+3. Answer each question and Submit → instant feedback with explanation.
+4. Star a question in practice → added to Notebook.
+5. See Results → the attempt is saved.
+6. View Dashboard → overall stats, topic radar chart, score history.
+7. My Notebook → review question, correct answer text and explanation; click ★ to remove.
+
+### Teacher
+
+1. Log in as `teacher1`.
+2. Add New Practice → enter topic, fill question cards (question text, options A–D, answer, explanation) → Confirm & Save.
+3. Edit Existing Practice → choose a topic, prefilled cards; edit, add → Confirm & Save.
