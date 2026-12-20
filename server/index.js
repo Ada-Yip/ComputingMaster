@@ -145,6 +145,7 @@ app.post('/api/teacher/questions', async (req, res) => {
                 if (error) throw error;
             }
         }
+        questionCache.clear();
         res.json({ status: 'success' });
     } catch (err) {
         console.error('Save questions error:', err);
