@@ -359,6 +359,9 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
+if (require.main === module) {
+    app.listen(3000, () => console.log('Server running on 3000'));
+}
 app.use((req, res) => res.status(404).json({ message: 'Not found' }));
 
 module.exports = app;
