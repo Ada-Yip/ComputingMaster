@@ -16,9 +16,9 @@ From the repository root:
 npm install
 
 ## Environment variables
-Copy .env.example to .env and fill in:
-DATABASE_URL=your_supabase_project_url
-DATABASE_ANON_KEY=your_supabase_anon_key
+Copy .env.example to .env and fill in: /n
+DATABASE_URL=your_supabase_project_url /n
+DATABASE_ANON_KEY=your_supabase_anon_key /n
 
 ## Database Setup
 In the Supabase SQL Editor, run in order:
