@@ -436,6 +436,19 @@ main {
     gap: var(--space-md);
 }
 
+.star-btn {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--color-text-light);
+    transition: color 0.2s, transform 0.2s;
+    padding: 0 0.25rem;
+}
+.star-btn:hover { transform: scale(1.15); }
+.star-btn.active { color: #d4a017; }
+
 /* ===== Select Page ===== */
 .topics-grid {
     display: grid;
@@ -572,6 +585,16 @@ main {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 2px rgba(90, 62, 43, 0.1);
 }
+
+/* ===== Notebook ===== */
+.notebook-item { margin-bottom: var(--space-lg); }
+.notebook-question {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: var(--space-md) 0;
+}
+.notebook-answer { color: var(--color-success-dark); margin: var(--space-sm) 0; }
+.notebook-explanation { color: var(--color-text-muted); margin: var(--space-sm) 0; }
 
 /* ===== Responsive ===== */
 @media (max-width: 600px) {

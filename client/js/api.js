@@ -75,6 +75,32 @@ const api = {
         return data;
     },
 
+    async toggleNotebook(uid, qid, bookmarked) {
+        const res = await fetch('/api/notebook', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ uid, qid, bookmarked })
+        });
+        let data = {};
+        try { data = await res.json(); } catch {}
+        if (!res.ok) throw new Error(data.message || 'Failed to update notebook');
+        return data;
+    },
+
+    async getNotebookIds(uid) {
+        const res = await fetch(`/api/notebook/${uid}`);
+        if (!res.ok) throw new Error('Failed to fetch notebook');
+        const json = await res.json();
+        return json.data || [];
+    },
+
+    async getNotebookFull(uid) {
+        const res = await fetch(`/api/notebook/${uid}/full`);
+        if (!res.ok) throw new Error('Failed to fetch notebook');
+        const json = await res.json();
+        return json.data || [];
+    },
+    
     async getCurrentUser() {
         const userStr = localStorage.getItem('user');
         return userStr ? JSON.parse(userStr) : null;

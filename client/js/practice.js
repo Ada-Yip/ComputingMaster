@@ -6,6 +6,8 @@ let questions = [];
 let currentIndex = 0;
 let selectedAnswer = null;
 let answers = [];
+let notebookIds = new Set();
+let currentUser = null;
 
 const loadingEl = document.getElementById('loading');
 const quizContainer = document.getElementById('quiz-container');
@@ -22,10 +24,15 @@ const resultSummary = document.getElementById('result-summary');
 
 async function init() {
     try {
+        currentUser = await api.getCurrentUser();
         const params = new URLSearchParams(window.location.search);
         const topic = params.get('topic');
-        const res = await api.getQuestions(topic);
+        const [res, ids] = await Promise.all([
+            api.getQuestions(topic),
+            api.getNotebookIds(currentUser.uid)
+        ]);
         questions = res.data;
+        notebookIds = new Set(ids);
 
         if (questions.length === 0) {
             loadingEl.innerHTML = '<p>No questions available.</p>';
@@ -63,9 +70,14 @@ function renderQuestion() {
             <span class="option-text"></span>
         `;
         optionDiv.querySelector('.option-text').textContent = value;
-
         optionDiv.addEventListener('click', () => selectOption(optionDiv, key));
         optionsContainer.appendChild(optionDiv);
+
+        const starBtn = document.getElementById('star-btn');
+        const q = questions[currentIndex];
+        const isMarked = notebookIds.has(q.qid);
+        starBtn.textContent = isMarked ? '★' : '☆';
+        starBtn.classList.toggle('active', isMarked);
     });
 
     submitBtn.style.display = 'inline-block';
@@ -126,6 +138,28 @@ nextBtn.addEventListener('click', () => {
     }
 });
 
+const starBtnEl = document.getElementById('star-btn');
+starBtnEl.addEventListener('click', async () => {
+    if (!currentUser) return;
+    const q = questions[currentIndex];
+    const nowMarked = !notebookIds.has(q.qid);
+
+    notebookIds[nowMarked ? 'add' : 'delete'](q.qid);
+    starBtnEl.textContent = nowMarked ? '★' : '☆';
+    starBtnEl.classList.toggle('active', nowMarked);
+    starBtnEl.disabled = true;
+
+    try {
+        await api.toggleNotebook(currentUser.uid, q.qid, nowMarked);
+    } catch (err) {
+        notebookIds[nowMarked ? 'delete' : 'add'](q.qid);
+        starBtnEl.textContent = nowMarked ? '☆' : '★';
+        starBtnEl.classList.toggle('active', !nowMarked);
+        console.error(err);
+    } finally {
+        starBtnEl.disabled = false;
+    }
+});
 
 async function showResults() {
     quizContainer.style.display = 'none';

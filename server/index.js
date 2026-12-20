@@ -210,6 +210,75 @@ app.get('/api/dashboard/:uid', async (req, res) => {
     }
 });
 
+// Notebook
+app.post('/api/notebook', async (req, res) => {
+    const { uid, qid, bookmarked } = req.body || {};
+    if (!uid || !qid) {
+        return res.status(400).json({ message: 'uid and qid are required.' });
+    }
+
+    try {
+        if (bookmarked) {
+            const { error } = await database
+                .from('notebooks')
+                .upsert({ uid, qid }, { onConflict: 'uid,qid' });
+            if (error) throw error;
+        } else {
+            const { error } = await database
+                .from('notebooks')
+                .delete()
+                .eq('uid', uid)
+                .eq('qid', qid);
+            if (error) throw error;
+        }
+        res.json({ status: 'success' });
+    } catch (err) {
+        console.error('Notebook toggle error:', err);
+        res.status(500).json({ message: err.message || 'Failed to update notebook.' });
+    }
+});
+
+app.get('/api/notebook/:uid', async (req, res) => {
+    const { uid } = req.params;
+    try {
+        const { data, error } = await database
+            .from('notebooks')
+            .select('qid')
+            .eq('uid', uid);
+        if (error) throw error;
+        res.json({ status: 'success', data: data.map(r => r.qid) });
+    } catch (err) {
+        console.error('Get notebook ids error:', err);
+        res.status(500).json({ message: 'Failed to fetch notebook.' });
+    }
+});
+
+app.get('/api/notebook/:uid/full', async (req, res) => {
+    const { uid } = req.params;
+    try {
+        const { data, error } = await database
+            .from('notebooks')
+            .select('qid, created_at, questions(qid, topic, question_text, options, answer, explanation)')
+            .eq('uid', uid)
+            .order('created_at', { ascending: false });
+        if (error) throw error;
+
+        const items = (data || []).map(r => ({
+            qid: r.qid,
+            topic: r.questions?.topic,
+            question_text: r.questions?.question_text,
+            options: r.questions?.options,
+            answer: r.questions?.answer,
+            explanation: r.questions?.explanation,
+            bookmarked_at: r.created_at
+        }));
+        res.json({ status: 'success', data: items });
+    } catch (err) {
+        console.error('Get notebook full error:', err);
+        res.status(500).json({ message: 'Failed to fetch notebook.' });
+    }
+});
+
 // Register for new user
 app.post('/api/register', async (req, res) => {
     const { username, password, usertype } = req.body;
